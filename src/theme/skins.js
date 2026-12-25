@@ -103,13 +103,13 @@ export const skins = {
     brandMark: 'Dove',
   },
 
-  /** Dove · uganda.payaiu.com · fr (same brand & senegal tenant as `dove`) */
+  /** Dove · uganda.payaiu.com · en (same brand & senegal tenant as `dove`) */
   uganda: {
     assetDir: 'uganda',
     themeId: 'dove',
     layoutId: 'skinSix',
     tenantId: 'senegal',
-    locale: 'fr',
+    locale: 'en',
     appTitle: 'Dove',
     brandName: 'Dove',
     brandMark: 'Dove',
