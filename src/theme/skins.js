@@ -102,6 +102,18 @@ export const skins = {
     brandName: 'Dove',
     brandMark: 'Dove',
   },
+
+  /** Dove · uganda.payaiu.com · fr (same brand & senegal tenant as `dove`) */
+  uganda: {
+    assetDir: 'uganda',
+    themeId: 'dove',
+    layoutId: 'skinSix',
+    tenantId: 'senegal',
+    locale: 'fr',
+    appTitle: 'Dove',
+    brandName: 'Dove',
+    brandMark: 'Dove',
+  },
 }
 
 export function getSkinApiEnvKey(skin = DEFAULT_SKIN) {

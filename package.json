@@ -23,7 +23,9 @@
     "dev:senegal:rolexsn": "cross-env VITE_SKIN=rolexsn vite",
     "build:prod:senegal:rolexsn": "cross-env VITE_SKIN=rolexsn vite build --mode production",
     "dev:senegal:dove": "cross-env VITE_SKIN=dove vite",
-    "build:prod:senegal:dove": "cross-env VITE_SKIN=dove vite build --mode production"
+    "build:prod:senegal:dove": "cross-env VITE_SKIN=dove vite build --mode production",
+    "dev:uganda:uganda": "cross-env VITE_SKIN=uganda vite",
+    "build:prod:uganda:uganda": "cross-env VITE_SKIN=uganda vite build --mode production"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",

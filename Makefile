@@ -79,3 +79,9 @@ dev-dove: ## Dev server: senegal · Dove · fr
 
 build-dove: ## Build: senegal · Dove
 	$(PNPM) build:prod:senegal:dove
+
+dev-uganda: ## Dev server: uganda.payaiu.com · Dove · fr
+	$(PNPM) dev:uganda:uganda
+
+build-uganda: ## Build: uganda.payaiu.com · Dove
+	$(PNPM) build:prod:uganda:uganda

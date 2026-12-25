@@ -680,12 +680,14 @@ html[data-skin='starbucksci'] {
 }
 
 /**
- * Dove (Senegal · fr): palette sampled from the Dove wordmark background
+ * Dove (Senegal / Uganda · fr): palette sampled from the Dove wordmark background
  * (#49221B espresso brown) with warm cream surfaces and champagne-gold
  * decoration. Primary #4A2318 keeps 13.59:1 contrast against white text;
  * accent #8A5A2B keeps 5.87:1 against white cards.
+ * `uganda` (uganda.payaiu.com) shares the exact Dove brand palette.
  */
-html[data-skin='dove'] {
+html[data-skin='dove'],
+html[data-skin='uganda'] {
   --brand-red-deep: #33160e;
   --brand-red: #4a2318;
   --brand-amber: #8a5a2b;
