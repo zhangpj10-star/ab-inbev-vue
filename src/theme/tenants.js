@@ -56,4 +56,18 @@ export const tenants = {
     currencyCode: 'XOF',
     currencySpace: true,
   },
+
+  /**
+   * Uganda: +256 / USh / UGX / Africa/Kampala (UTC+3, no DST) / English.
+   * `walletOnly` is intentionally not set: that flag carries the Philippine
+   * e-wallet rule (10 digits starting with 9), which would reject Ugandan
+   * 0-prefixed 9-digit mobile numbers.
+   */
+  uganda: {
+    dialCode: '256',
+    timezone: 'Africa/Kampala',
+    currencySymbol: 'USh',
+    currencyCode: 'UGX',
+    currencySpace: true,
+  },
 }
