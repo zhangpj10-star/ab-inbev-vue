@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Gift code">
+  <!-- 自制占位图（待替换为 3D 渲染图）：礼盒 + 缎带蝴蝶结。
+       等距 3D 三件套：渐变（面/侧/顶三档）、视角（顶面 + 右侧厚）、软阴影。 -->
+  <defs>
+    <linearGradient id="gf-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fb39a"/>
+      <stop offset="1" stop-color="#005a3c"/>
+    </linearGradient>
+    <linearGradient id="gf-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3932"/>
+      <stop offset="1" stop-color="#004d33"/>
+    </linearGradient>
+    <linearGradient id="gf-lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0d4"/>
+      <stop offset="1" stop-color="#00704a"/>
+    </linearGradient>
+    <linearGradient id="gf-lidtop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5ece3"/>
+      <stop offset="1" stop-color="#2e8b67"/>
+    </linearGradient>
+    <linearGradient id="gf-ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcc49a"/>
+      <stop offset="1" stop-color="#b5955a"/>
+    </linearGradient>
+    <radialGradient id="gf-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1e3932" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#1e3932" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="84" rx="32" ry="8.5" fill="url(#gf-sh)"/>
+
+  <!-- 盒身：正面 + 右侧厚 -->
+  <path d="M66 46l10-6v32l-10 6z" fill="url(#gf-side)"/>
+  <rect x="18" y="46" width="48" height="32" rx="6" fill="url(#gf-face)"/>
+  <!-- 盒盖：正面 + 右侧厚 + 顶面 -->
+  <path d="M72 34l10-6v14l-10 6z" fill="url(#gf-side)"/>
+  <rect x="12" y="34" width="60" height="14" rx="6" fill="url(#gf-lid)"/>
+  <path d="M12 34l10-6h60l-10 6z" fill="url(#gf-lidtop)"/>
+  <path d="M22 28h60" stroke="#d5ece3" stroke-width="1.4" opacity="0.8"/>
+
+  <!-- 缎带：盒身竖带 + 盒盖竖带 + 顶面横带 -->
+  <path d="M39 46h14v32H39z" fill="url(#gf-ribbon)"/>
+  <path d="M39 34h14v14H39z" fill="url(#gf-ribbon)"/>
+  <path d="M39 34l10-6h14l-10 6z" fill="#c8a96a"/>
+
+  <!-- 蝴蝶结：左右环 + 结心 -->
+  <path
+    d="M48 28c-10-1-16-7-12.6-12.6C38.8 10.8 45 14 48 21.8c3-7.8 9.2-11 12.6-6.4C64 21 58 27 48 28Z"
+    fill="url(#gf-ribbon)"
+    stroke="#a88a4f"
+    stroke-width="1.2"
+    stroke-linejoin="round"
+  />
+  <circle cx="48" cy="25.6" r="3.4" fill="#a88a4f"/>
+  <circle cx="46.8" cy="24.4" r="1.2" fill="#dcc49a"/>
+</svg>

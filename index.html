@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bn" data-skin="abinbev">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Defaults point at the abinbev skin. The `skin-head` plugin in
+         vite.config.js rewrites title / html lang / favicon from VITE_SKIN
+         at build time (one build emits one skin). -->
+    <link id="app-favicon" rel="icon" href="/skin/abinbev/logo.png?v=1.0.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: wss: ws:; frame-src https: http:; form-action 'self' https: http:"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ab-inbev</title>
+  </head>
+
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

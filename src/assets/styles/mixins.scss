@@ -1,0 +1,100 @@
+/**
+ * 结构混入（只定义 mixin/function，不产出任何 CSS —— 它被 vite 的
+ * additionalData 注入到每个 SCSS 文件前，产出 CSS 会被复制 N 份）。
+ */
+
+@mixin size($w, $h: $w) {
+  width: $w;
+  height: $h;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin lines-ellipsis($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+@mixin scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@mixin shadow($level: 1) {
+  @if $level == 1 {
+    box-shadow: var(--shadow-xs);
+  } @else if $level == 2 {
+    box-shadow: var(--shadow-sm);
+  } @else if $level == 3 {
+    box-shadow: var(--shadow-md);
+  } @else {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* 卡片默认投影（冷灰底上的极淡投影） */
+@mixin titanium-shadow {
+  box-shadow: var(--titanium-shadow);
+}
+
+/* 可按压元素：按下轻微回弹（卡片用 .985，按钮用 .98） */
+@mixin pressable($scale: 0.985) {
+  transition: transform var(--duration-fast) var(--ease-out-quart);
+  &:active {
+    transform: scale($scale);
+  }
+}
+
+/* 文本渐变（金色数字等保守场景） */
+@mixin text-gradient($background) {
+  background: $background;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* mono 大写字距标签（kicker 的统一排版） */
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

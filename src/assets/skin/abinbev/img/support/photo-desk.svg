@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360" role="img" aria-label="Concierge desk">
+  <!-- 自制占位图。待替换素材：support/photo-desk（1560×840 实拍，横构图）。
+       构图要求：木质客服台居中偏左，台上黄铜门铃 + 花瓶干花；背景暖奶油墙
+       与绿色拱形门洞；右侧一株绿植；柔光、无真人、无品牌 logo。
+       文字安全区：左下 1/3（CONCIERGE DESK chip 压在这里）。 -->
+  <defs>
+    <linearGradient id="desk-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ead9"/>
+      <stop offset="1" stop-color="#e7dbc4"/>
+    </linearGradient>
+    <linearGradient id="desk-arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7c3a4"/>
+      <stop offset="1" stop-color="#8fa07d"/>
+    </linearGradient>
+    <linearGradient id="desk-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9b98a"/>
+      <stop offset="1" stop-color="#c39a63"/>
+    </linearGradient>
+    <linearGradient id="desk-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c39a63"/>
+      <stop offset="1" stop-color="#a87c48"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="780" height="360" fill="url(#desk-wall)"/>
+
+  <!-- 绿色拱形门洞（背景视觉重心） -->
+  <path d="M300 268V128a100 100 0 0 1 200 0v140Z" fill="url(#desk-arch)" opacity="0.75"/>
+  <path d="M332 268V140a68 68 0 0 1 136 0v128Z" fill="#a8b794" opacity="0.55"/>
+
+  <!-- 左侧层架 -->
+  <rect x="36" y="64" width="150" height="10" rx="5" fill="#b98b5e"/>
+  <rect x="52" y="74" width="44" height="34" rx="6" fill="#e8dcc5"/>
+  <rect x="108" y="74" width="30" height="34" rx="6" fill="#d9c5a2"/>
+
+  <!-- 台面与台身（正面 + 顶面折角，3D 体块感） -->
+  <path d="M96 216h588l-16 18H112Z" fill="url(#desk-top)"/>
+  <rect x="112" y="232" width="556" height="86" fill="url(#desk-front)"/>
+  <rect x="112" y="232" width="556" height="10" fill="#8f6738" opacity="0.45"/>
+  <rect x="112" y="306" width="556" height="12" fill="#8f6738" opacity="0.35"/>
+
+  <!-- 门铃 -->
+  <ellipse cx="228" cy="216" rx="16" ry="5" fill="#8f6738" opacity="0.4"/>
+  <path d="M214 216c0-8 6-12 14-12s14 4 14 12Z" fill="url(#desk-top)"/>
+  <circle cx="228" cy="200" r="4.5" fill="#e8b445"/>
+  <rect x="226" y="183" width="4" height="13" rx="2" fill="#8f6738"/>
+
+  <!-- 干花花瓶 -->
+  <path d="M500 216v-18c0-20 12-34 26-34s26 14 26 34v18Z" fill="#f0e7d9"/>
+  <path d="M526 168c-2-24 6-38 22-46-2 22-8 36-22 46Z" fill="#d3a45e"/>
+  <path d="M524 170c2-22-4-36-18-44 0 20 6 34 18 44Z" fill="#e0b878"/>
+  <rect x="498" y="210" width="58" height="7" rx="3.5" fill="#e0d3ba"/>
+
+  <!-- 右侧绿植 -->
+  <path d="M700 306l-8-52h44l-8 52Z" fill="#e0d3ba"/>
+  <path d="M714 254c-18-6-28-22-28-44 20 4 30 20 28 44Z" fill="#7d8d66"/>
+  <path d="M716 252c16-4 24-18 24-38-18 3-26 17-24 38Z" fill="#657656"/>
+  <path d="M714 212c-6-16-2-28 8-36 4 14 2 26-8 36Z" fill="#8fa07d"/>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="410" cy="322" rx="240" ry="16" fill="#102f4c" opacity="0.08"/>
+</svg>

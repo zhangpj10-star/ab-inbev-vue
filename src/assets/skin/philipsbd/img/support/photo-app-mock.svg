@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 520" width="260" height="520" role="img" aria-label="Philips app on a phone">
+  <!-- 自制占位图。待替换素材：support/photo-app-mock（780×1120 渲染图/实拍 mock）。
+       构图要求：竖屏手机 3/4 视角，机身奶油白、圆角、居中；屏幕内为
+       Philips 会员卡界面示意（余额卡 + 底部 tab 条）；软阴影、无真实品牌 logo。
+       不写版本号与包大小（无接口回传包信息）。 -->
+  <defs>
+    <linearGradient id="ph-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6ded0"/>
+    </linearGradient>
+    <linearGradient id="ph-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f7"/>
+      <stop offset="1" stop-color="#ece5d9"/>
+    </linearGradient>
+    <linearGradient id="ph-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d3f0fb"/>
+      <stop offset="0.55" stop-color="#00a0e1"/>
+      <stop offset="1" stop-color="#0095d3"/>
+    </linearGradient>
+    <linearGradient id="ph-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9bda9"/>
+      <stop offset="1" stop-color="#a99a80"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="130" cy="500" rx="96" ry="14" fill="#102a43" opacity="0.12"/>
+
+  <!-- 机身：右侧厚度 + 正面 -->
+  <rect x="24" y="24" width="216" height="452" rx="40" fill="url(#ph-side)"/>
+  <rect x="16" y="16" width="216" height="452" rx="40" fill="url(#ph-body)"/>
+  <rect x="16" y="16" width="216" height="452" rx="40" fill="none" stroke="#d8cdb9" stroke-width="2"/>
+
+  <!-- 屏幕 -->
+  <rect x="30" y="30" width="188" height="424" rx="30" fill="url(#ph-screen)"/>
+  <rect x="96" y="42" width="56" height="12" rx="6" fill="#102a43" opacity="0.85"/>
+
+  <!-- 屏内：会员头 -->
+  <circle cx="56" cy="86" r="14" fill="#0079c2"/>
+  <rect x="80" y="76" width="76" height="8" rx="4" fill="#cfc9bd"/>
+  <rect x="80" y="90" width="56" height="8" rx="4" fill="#e6ded0"/>
+
+  <!-- 屏内：蓝色余额卡（3D 折角） -->
+  <g>
+    <rect x="44" y="120" width="160" height="96" rx="18" fill="#0079c2" opacity="0.5"/>
+    <rect x="40" y="114" width="160" height="96" rx="18" fill="url(#ph-card)"/>
+    <rect x="40" y="114" width="160" height="96" rx="18" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5"/>
+    <rect x="56" y="132" width="52" height="9" rx="4.5" fill="#fff" opacity="0.75"/>
+    <rect x="56" y="154" width="104" height="18" rx="6" fill="#102a43" opacity="0.8"/>
+    <rect x="56" y="184" width="36" height="8" rx="4" fill="#fff" opacity="0.65"/>
+    <rect x="100" y="184" width="36" height="8" rx="4" fill="#fff" opacity="0.65"/>
+    <rect x="40" y="206" width="160" height="4" fill="#102a43" opacity="0.12"/>
+  </g>
+
+  <!-- 屏内：快捷双卡 -->
+  <rect x="40" y="232" width="76" height="58" rx="14" fill="#e0ebdc"/>
+  <rect x="124" y="232" width="76" height="58" rx="14" fill="#dde7f0"/>
+  <circle cx="62" cy="254" r="10" fill="#7d9d6b"/>
+  <circle cx="146" cy="254" r="10" fill="#2c5b82"/>
+  <rect x="52" y="270" width="40" height="7" rx="3.5" fill="#102a43" opacity="0.35"/>
+  <rect x="136" y="270" width="40" height="7" rx="3.5" fill="#102a43" opacity="0.35"/>
+
+  <!-- 屏内：列表卡 -->
+  <rect x="40" y="306" width="160" height="56" rx="14" fill="#ffffff" stroke="#e6ded0"/>
+  <rect x="54" y="322" width="52" height="8" rx="4" fill="#cfc9bd"/>
+  <rect x="54" y="338" width="80" height="8" rx="4" fill="#e6ded0"/>
+  <circle cx="178" cy="334" r="11" fill="#102a43"/>
+  <path d="M174 334h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 屏内：底部 tab 胶囊 -->
+  <rect x="44" y="400" width="152" height="34" rx="17" fill="#102a43"/>
+  <circle cx="76" cy="417" r="8" fill="#fff" opacity="0.9"/>
+  <circle cx="120" cy="417" r="6" fill="#fff" opacity="0.35"/>
+  <circle cx="164" cy="417" r="6" fill="#fff" opacity="0.35"/>
+</svg>

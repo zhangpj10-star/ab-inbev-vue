@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 810" width="1080" height="810" role="img" aria-label="Open lounge">
+  <!-- 自制占位图（待替换为实拍摄影图，清单见 doc/assets-pending.md）：拱窗 + 长桌 + 吊灯 + 绿植。 -->
+  <defs>
+    <linearGradient id="room1-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ecdf"/>
+      <stop offset="1" stop-color="#e9dfcb"/>
+    </linearGradient>
+    <linearGradient id="room1-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9c5a4"/>
+      <stop offset="1" stop-color="#c6ae8a"/>
+    </linearGradient>
+    <linearGradient id="room1-table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c69a66"/>
+      <stop offset="1" stop-color="#a37c4d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#room1-wall)"/>
+  <rect y="600" width="1080" height="210" fill="url(#room1-floor)"/>
+
+  <!-- 左拱窗 -->
+  <path d="M120 600V220a120 120 0 0 1 240 0v380z" fill="#e3dccb"/>
+  <path d="M150 600V240a90 90 0 0 1 180 0v360z" fill="#cdd8cd"/>
+  <path d="M240 240v360M150 420h180" stroke="#b0a58e" stroke-width="6"/>
+
+  <!-- 右拱窗 -->
+  <path d="M760 600V260a100 100 0 0 1 200 0v340z" fill="#e3dccb"/>
+  <path d="M786 600V278a74 74 0 0 1 148 0v322z" fill="#d6ded0"/>
+
+  <!-- 吊灯 -->
+  <path d="M520 0v120" stroke="#3a3833" stroke-width="5"/>
+  <path d="M480 170a40 40 0 0 1 80 0z" fill="#00a0e1"/>
+  <path d="M900 0v90" stroke="#3a3833" stroke-width="5"/>
+  <path d="M868 130a32 32 0 0 1 64 0z" fill="#e6dac9"/>
+
+  <!-- 长桌 + 椅 -->
+  <ellipse cx="540" cy="700" rx="360" ry="34" fill="#102a43" opacity="0.10"/>
+  <rect x="240" y="556" width="600" height="26" rx="12" fill="url(#room1-table)"/>
+  <rect x="272" y="582" width="20" height="118" fill="#8d6a42"/>
+  <rect x="788" y="582" width="20" height="118" fill="#8d6a42"/>
+  <path d="M330 600h64v96h-64z" fill="#3a3833" rx="10"/>
+  <path d="M470 600h64v96h-64z" fill="#6f7f5c" rx="10"/>
+  <path d="M610 600h64v96h-64z" fill="#c6ae8a" rx="10"/>
+  <path d="M748 600h64v96h-64z" fill="#3a3833" rx="10"/>
+
+  <!-- 绿植 -->
+  <ellipse cx="972" cy="716" rx="60" ry="14" fill="#102a43" opacity="0.12"/>
+  <path d="M952 728h40l-6 60h-28z" fill="#f0e7d9"/>
+  <path d="M972 728V520" stroke="#5c4a37" stroke-width="8" stroke-linecap="round"/>
+  <path d="M972 560c-30-8-48-30-50-62 32 1 50 23 50 62z" fill="#6f7f5c"/>
+  <path d="M972 542c26-7 42-26 44-54-28 1-44 19-44 54z" fill="#7d8d66"/>
+
+  <!-- 景深三件套（M5 精修）：窗光 + 四周暗角。
+       待替换素材：products/photo-fallback-room-1（1080×810 实拍，产品图兜底-公共区）。
+       构图要求：拱窗自然光 + 长桌 + 吊灯 + 绿植，暖奶油调；文字安全区在左上 1/3
+       （卡片上压 L 徽标与产品名）。 -->
+  <defs>
+    <radialGradient id="room1-light" cx="0.22" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#eaf7fd" stop-opacity="0.4"/>
+      <stop offset="0.6" stop-color="#eaf7fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="room1-vig" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0.6" stop-color="#102a43" stop-opacity="0"/>
+      <stop offset="1" stop-color="#102a43" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="810" fill="url(#room1-light)"/>
+  <rect width="1080" height="810" fill="url(#room1-vig)"/>
+</svg>

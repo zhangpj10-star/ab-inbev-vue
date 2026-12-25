@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Growth chart">
+  <!-- 自制占位图（待替换为 3D 渲染图）：柱状增长图。
+       等距 3D 三件套：渐变（柱面 / 柱顶）、视角（顶面 + 基座）、软阴影。 -->
+  <defs>
+    <linearGradient id="ch-bar1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7c9ee"/>
+      <stop offset="1" stop-color="#7d9bd9"/>
+    </linearGradient>
+    <linearGradient id="ch-bar2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb0ea"/>
+      <stop offset="1" stop-color="#2c5b82"/>
+    </linearGradient>
+    <linearGradient id="ch-bar3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f8fad"/>
+      <stop offset="1" stop-color="#102f4c"/>
+    </linearGradient>
+    <linearGradient id="ch-base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6ded0"/>
+    </linearGradient>
+    <linearGradient id="ch-arrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b23a3a"/>
+      <stop offset="1" stop-color="#8c1c1c"/>
+    </linearGradient>
+    <radialGradient id="ch-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#102f4c" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#102f4c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="84" rx="31" ry="8" fill="url(#ch-sh)"/>
+
+  <!-- 基座 -->
+  <path d="M18 70l10-6h50l-10 6z" fill="url(#ch-base)"/>
+  <rect x="18" y="70" width="60" height="5" rx="2" fill="#d8cdb9"/>
+  <path d="M78 70l10-6v5l-10 6z" fill="#b3a68f"/>
+
+  <!-- 柱体（从矮到高，顶面为亮色平行四边形） -->
+  <g>
+    <path d="M28 46l6-4h9l-6 4z" fill="#dde7f0"/>
+    <rect x="28" y="46" width="9" height="20" fill="url(#ch-bar1)"/>
+    <path d="M37 46l6-4v20l-6 4z" fill="#3f6288"/>
+  </g>
+  <g>
+    <path d="M46 34l6-4h9l-6 4z" fill="#dde7f0"/>
+    <rect x="46" y="34" width="9" height="28" fill="url(#ch-bar2)"/>
+    <path d="M55 34l6-4v28l-6 4z" fill="#3d66b8"/>
+  </g>
+  <g>
+    <path d="M64 22l6-4h9l-6 4z" fill="#dde7f0"/>
+    <rect x="64" y="22" width="9" height="36" fill="url(#ch-bar3)"/>
+    <path d="M73 22l6-4v36l-6 4z" fill="#2a4a90"/>
+  </g>
+
+  <!-- 增长箭头 -->
+  <path
+    d="M26 32c14 2 26-2 34-12"
+    fill="none"
+    stroke="url(#ch-arrow)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path d="M60 15.6 66.6 18 61.8 23z" fill="#8c1c1c"/>
+</svg>

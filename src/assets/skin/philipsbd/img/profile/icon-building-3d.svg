@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="About Philips">
+  <!-- 自制占位图（待替换为 3D 渲染图）：办公楼（关于我们）。
+       等距 3D 三件套：渐变（正面 / 右侧 / 屋顶）、视角、软阴影。 -->
+  <defs>
+    <linearGradient id="bd-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9dc48b"/>
+      <stop offset="1" stop-color="#6b8f5c"/>
+    </linearGradient>
+    <linearGradient id="bd-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f7a4e"/>
+      <stop offset="1" stop-color="#44603c"/>
+    </linearGradient>
+    <linearGradient id="bd-roof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7d3a6"/>
+      <stop offset="1" stop-color="#8fae7b"/>
+    </linearGradient>
+    <linearGradient id="bd-win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcefff"/>
+      <stop offset="1" stop-color="#c7ebfb"/>
+    </linearGradient>
+    <radialGradient id="bd-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#102a43" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#102a43" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="84" rx="31" ry="8" fill="url(#bd-sh)"/>
+
+  <!-- 右楼（低）：侧面 + 正面 + 屋顶 -->
+  <path d="M70 78V52l10-6v29z" fill="url(#bd-side)"/>
+  <rect x="52" y="46" width="18" height="32" rx="2" fill="url(#bd-face)"/>
+  <path d="M52 46l10-6h18l-10 6z" fill="url(#bd-roof)"/>
+  <g fill="url(#bd-win)">
+    <rect x="56" y="51" width="4.6" height="5" rx="1.2"/>
+    <rect x="63" y="51" width="4.6" height="5" rx="1.2"/>
+    <rect x="56" y="60" width="4.6" height="5" rx="1.2"/>
+    <rect x="63" y="60" width="4.6" height="5" rx="1.2"/>
+    <rect x="56" y="69" width="4.6" height="5" rx="1.2"/>
+    <rect x="63" y="69" width="4.6" height="5" rx="1.2"/>
+  </g>
+
+  <!-- 主楼：侧面 + 正面 + 屋顶 -->
+  <path d="M62 78V30l12-7v55z" fill="url(#bd-side)"/>
+  <rect x="20" y="22" width="42" height="56" rx="3" fill="url(#bd-face)"/>
+  <path d="M20 22l12-7h42l-12 7z" fill="url(#bd-roof)"/>
+  <path d="M24 17.4h42" stroke="#c9e3b8" stroke-width="1.6" opacity="0.8"/>
+
+  <!-- 主楼窗格（4×3） -->
+  <g fill="url(#bd-win)">
+    <rect x="26" y="29" width="8" height="7.4" rx="1.6"/>
+    <rect x="38" y="29" width="8" height="7.4" rx="1.6"/>
+    <rect x="50" y="29" width="8" height="7.4" rx="1.6"/>
+    <rect x="26" y="41" width="8" height="7.4" rx="1.6"/>
+    <rect x="38" y="41" width="8" height="7.4" rx="1.6"/>
+    <rect x="50" y="41" width="8" height="7.4" rx="1.6"/>
+    <rect x="26" y="53" width="8" height="7.4" rx="1.6"/>
+    <rect x="38" y="53" width="8" height="7.4" rx="1.6"/>
+    <rect x="50" y="53" width="8" height="7.4" rx="1.6"/>
+  </g>
+
+  <!-- 入口：门洞 + 雨棚 -->
+  <rect x="36" y="66" width="11" height="12" rx="1.6" fill="#2f5230"/>
+  <path d="M33 66h17l-2.6-4H35.6z" fill="#0095d3"/>
+  <circle cx="45" cy="60" r="2" fill="#dcefff"/>
+  <rect x="24" y="76" width="46" height="3" rx="1.5" fill="#44603c" opacity="0.7"/>
+</svg>

@@ -1,0 +1,9 @@
+# 单包工作区 + 构建脚本白名单（pnpm 11 的仓库级设置都在这里读）。
+# esbuild / @parcel/watcher 的平台二进制由各自的可选依赖提供，安装脚本不需要执行；
+# 显式写 false 是为了让 install 的退出码稳定（默认的「忽略构建脚本」会报错退出）。
+packages:
+  - .
+
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false

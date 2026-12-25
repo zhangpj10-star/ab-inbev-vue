@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Membership plans">
+  <!-- 自制占位图（待替换为 3D 渲染图）：叠放的楼层板（会员计划 = 楼层）。
+       等距 3D 三件套：渐变（顶/面两档）、视角（顶面 + 前立面）、软阴影。 -->
+  <defs>
+    <linearGradient id="st-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ece5d9"/>
+    </linearGradient>
+    <linearGradient id="st-top2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9ede0"/>
+      <stop offset="1" stop-color="#eedcc9"/>
+    </linearGradient>
+    <linearGradient id="st-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8cdb9"/>
+      <stop offset="1" stop-color="#bfb29a"/>
+    </linearGradient>
+    <linearGradient id="st-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3a68f"/>
+      <stop offset="1" stop-color="#96896f"/>
+    </linearGradient>
+    <radialGradient id="st-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#102a43" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#102a43" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="84" rx="31" ry="8" fill="url(#st-sh)"/>
+
+  <!-- 底层 -->
+  <path d="M68 62l8-4.6v9L68 71z" fill="url(#st-side)"/>
+  <rect x="20" y="62" width="48" height="9" rx="3" fill="url(#st-front)"/>
+  <path d="M20 62l8-4.6h48L68 62z" fill="url(#st-top2)"/>
+  <rect x="28" y="57.4" width="48" height="2.4" fill="#00a0e1" opacity="0.55"/>
+
+  <!-- 中层 -->
+  <path d="M68 44l8-4.6v9L68 53z" fill="url(#st-side)"/>
+  <rect x="20" y="44" width="48" height="9" rx="3" fill="url(#st-front)"/>
+  <path d="M20 44l8-4.6h48L68 44z" fill="url(#st-top2)"/>
+  <rect x="28" y="39.4" width="48" height="2.4" fill="#00a0e1" opacity="0.55"/>
+
+  <!-- 顶层（最亮，窗格压在前立面） -->
+  <path d="M68 26l8-4.6v9L68 35z" fill="url(#st-side)"/>
+  <rect x="20" y="26" width="48" height="9" rx="3" fill="url(#st-front)"/>
+  <path d="M20 26l8-4.6h48L68 26z" fill="url(#st-top)"/>
+  <rect x="28" y="21.4" width="48" height="2.4" fill="#0079c2" opacity="0.6"/>
+
+  <!-- 窗格（每层前立面三段） -->
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="25" y="63.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="38" y="63.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="51" y="63.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="25" y="45.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="38" y="45.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="51" y="45.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="25" y="27.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="38" y="27.6" width="9" height="5.8" rx="1.4"/>
+    <rect x="51" y="27.6" width="9" height="5.8" rx="1.4"/>
+  </g>
+
+  <!-- 顶部绿植（楼层露台） -->
+  <ellipse cx="70" cy="21" rx="7" ry="2.6" fill="#e0d3ba"/>
+  <path d="M68 20c-3.4-1-5.2-3.6-5-7 3.6.4 5.4 3 5 7Z" fill="#7d9d6b"/>
+  <path d="M69 19.6c3.2-.8 4.8-3.2 4.6-6.4-3.4.4-5 2.8-4.6 6.4Z" fill="#5f7a4e"/>
+</svg>

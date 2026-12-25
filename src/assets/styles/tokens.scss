@@ -1,0 +1,788 @@
+/**
+ * 设计 token（规划书 §3.1–3.4）。
+ *
+ * 两类值：
+ * - **静态 token**（titanium / ink / accent / floor / night / 圆角 / 阴影 / 动效 /
+ *   字体）：定义在这里，页面与组件用 CSS 变量消费；
+ * - **动态 token**（--color-primary / --color-page-bg 等）：运行时由
+ *   theme/applyTheme.js 按当前皮肤写到 documentElement。这里给出的 :root 值是
+ *   静态兜底（未执行 initTheme 时也能渲染），取值与 abinbev 主题一致。
+ *
+ * SCSS 变量只作为「值的单一来源」，页面样式禁止直接使用（约束：颜色一律走 CSS 变量）。
+ */
+
+/* ---- 核心色 ---- */
+$ink: #1b1a17;
+$ink-dark: #0e0d0b;
+$ink-light: #3a3833;
+$ink-surface: #edeae3;
+$ink-50: #f4f2ee;
+$ink-100: #e6e2da;
+$ink-200: #cfc9bd;
+$ink-800: #11100e;
+$ink-900: #0a0908;
+
+$accent: #e8562a;
+$accent-dark: #b83f1a;
+$accent-light: #f28a63;
+$accent-surface: #fce6dc;
+$accent-600: #cf4a21;
+$accent-50: #fef3ee;
+
+/* 品牌色（默认 AB InBev）：品牌化装饰专用（登录/注册 hero 色柱、暖光等），不参与
+   applyTheme 的动态主题；各皮肤在文件末尾按 data-skin 覆盖（abinbev 红/金/海军蓝、
+   philips 蓝/青/冷白、rolex 绿/金/象牙白）。 */
+$brand-red-deep: #7a1717;
+$brand-red: #a22424;
+$brand-amber: #c99a2e;
+$brand-yellow: #f1d65f;
+$brand-yellow-light: #ffe9a3;
+
+$titanium-1: #fdfbf8;
+$titanium-2: #f5f1ea;
+$titanium-3: #ece5d9;
+$titanium-edge: rgba(27, 26, 23, 0.07);
+
+$night-1: #17161c;
+$night-2: #23212a;
+$night-3: #302d38;
+
+/* 摄影图上的浮层色（hero chip 底 / 图上的次级文字）：与主题无关，只是叠加效果 */
+$on-media-chip: rgba(27, 26, 23, 0.46);
+$on-media-dim: rgba(255, 255, 255, 0.88);
+/* 摄影卡底部的压暗渐变：保证白字在任何底图上都读得清 */
+$on-media-scrim: linear-gradient(180deg, rgba(27, 26, 23, 0) 38%, rgba(27, 26, 23, 0.74) 100%);
+/* 弹窗遮罩（规划书 §3.6：rgba(27,26,23,.45) + blur(12px)） */
+$color-scrim: rgba(27, 26, 23, 0.45);
+/* 底部胶囊导航底：卡片色的 92% 透明版（blur 之下的玻璃感） */
+$color-tabbar-bg: rgba(253, 251, 248, 0.92);
+
+/* ---- 楼层色（L1–L6：产品序号徽标、进度条、底部色条循环使用） ---- */
+$floor-1: #e8562a;
+$floor-1-tint: #fbe4d9;
+$floor-1-ink: #8a2d10;
+$floor-2: #e39a2d;
+$floor-2-tint: #faeed6;
+$floor-2-ink: #7a4d0b;
+$floor-3: #5f9160;
+$floor-3-tint: #e0ebdc;
+$floor-3-ink: #2f5230;
+$floor-4: #1d8585;
+$floor-4-tint: #d4eceb;
+$floor-4-ink: #0d4a4a;
+$floor-5: #3e78dd;
+$floor-5-tint: #dce6f9;
+$floor-5-ink: #1c4290;
+$floor-6: #6e57d6;
+$floor-6-tint: #e6e0fa;
+/* design-tokens 缺 L6 ink，做图时定稿前先用一个深紫（与 tint 同色系）。 */
+$floor-6-ink: #3f2f8a;
+
+/* ---- 渐变（仅三处使用） ---- */
+$gradient-gold-metal: linear-gradient(135deg, #b83f1a 0%, #e8562a 45%, #f28a63 100%);
+$gradient-gold-text: linear-gradient(90deg, #cf4a21, #e8562a, #f28a63);
+$gradient-btn: linear-gradient(180deg, #26241f 0%, #1b1a17 100%);
+
+:root {
+  /* ---- 字体 ---- */
+  --font-sans:
+    'Geist Variable', Geist, -apple-system, 'SF Pro Text', 'Segoe UI', 'Noto Sans',
+    'Noto Sans Bengali', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'SF Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  /* Display face for section titles / product names. AB InBev matches the
+     reference site's Georgia headings; Rolex keeps Instrument Serif. */
+  --font-display: var(--font-serif);
+  /* Vant 的基础字体变量：重定向到我们的字体栈，让 vant 组件（Toast/弹层等）
+     与全站一致；不覆盖的话它会带一套系统字体栈（见 bootstrap.js 的加载顺序注释）。 */
+  --van-base-font: var(--font-sans);
+
+  /* ---- 布局 / 间距 ---- */
+  --page-pad: 12px;
+  --card-pad: 18px;
+  --content-max: 450px;
+  --spacing: 0.25rem;
+
+  /* ---- 字重 / 字距 / 行高（design-tokens 原值） ---- */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-relaxed: 1.625;
+
+  /* ---- 圆角 ---- */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* ---- 阴影 ---- */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  /* 卡片默认阴影（截图色温偏暖的极淡投影） */
+  --titanium-shadow: 0 4px 14px rgba(8, 45, 78, 0.05), 0 1px 2px rgba(8, 45, 78, 0.04);
+
+  /* ---- 动效 ---- */
+  --duration-instant: 0.1s;
+  --duration-fast: 0.2s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  /* ---- 静态颜色 token ---- */
+  --ink: #{$ink};
+  --ink-dark: #{$ink-dark};
+  --ink-light: #{$ink-light};
+  --ink-surface: #{$ink-surface};
+  --ink-50: #{$ink-50};
+  --ink-100: #{$ink-100};
+  --ink-200: #{$ink-200};
+  --ink-800: #{$ink-800};
+  --ink-900: #{$ink-900};
+
+  --color-accent: #{$accent};
+  --color-accent-dark: #{$accent-dark};
+  --color-accent-light: #{$accent-light};
+  --color-accent-surface: #{$accent-surface};
+  --color-accent-600: #{$accent-600};
+  --color-accent-50: #{$accent-50};
+
+  /* 品牌色（默认 AB InBev，静态 token；各皮肤在文件末尾按 data-skin 覆盖）。 */
+  --brand-red-deep: #{$brand-red-deep};
+  --brand-red: #{$brand-red};
+  --brand-amber: #{$brand-amber};
+  --brand-yellow: #{$brand-yellow};
+  --brand-yellow-light: #{$brand-yellow-light};
+
+  --titanium-1: #{$titanium-1};
+  --titanium-2: #{$titanium-2};
+  --titanium-3: #{$titanium-3};
+  --titanium-edge: #{$titanium-edge};
+
+  /* 输入框占位符 / 图标弱色（截图取值） */
+  --color-placeholder: #9a968c;
+  --color-chevron: #9a968c;
+
+  --night-1: #{$night-1};
+  --night-2: #{$night-2};
+  --night-3: #{$night-3};
+
+  --color-on-media-chip: #{$on-media-chip};
+  --color-on-media-dim: #{$on-media-dim};
+  --on-media-scrim: #{$on-media-scrim};
+  --color-scrim: #{$color-scrim};
+  --color-tabbar-bg: #{$color-tabbar-bg};
+
+  /* Auth page backdrop defaults (the abinbev navy); rolex overrides in its block. */
+  --auth-bg: #0b2136;
+  --auth-bg-gradient: linear-gradient(160deg, #102f4c 0%, #0b2136 100%);
+  --auth-brand-bg: rgba(4, 20, 36, 0.28);
+  --auth-scrim:
+    linear-gradient(180deg, rgba(4, 20, 36, 0.12) 0%, rgba(4, 20, 36, 0.64) 100%),
+    radial-gradient(80% 60% at 50% 30%, rgba(4, 20, 36, 0) 0%, rgba(4, 20, 36, 0.16) 100%);
+
+  --floor-1: #{$floor-1};
+  --floor-1-tint: #{$floor-1-tint};
+  --floor-1-ink: #{$floor-1-ink};
+  --floor-2: #{$floor-2};
+  --floor-2-tint: #{$floor-2-tint};
+  --floor-2-ink: #{$floor-2-ink};
+  --floor-3: #{$floor-3};
+  --floor-3-tint: #{$floor-3-tint};
+  --floor-3-ink: #{$floor-3-ink};
+  --floor-4: #{$floor-4};
+  --floor-4-tint: #{$floor-4-tint};
+  --floor-4-ink: #{$floor-4-ink};
+  --floor-5: #{$floor-5};
+  --floor-5-tint: #{$floor-5-tint};
+  --floor-5-ink: #{$floor-5-ink};
+  --floor-6: #{$floor-6};
+  --floor-6-tint: #{$floor-6-tint};
+  --floor-6-ink: #{$floor-6-ink};
+
+  --gradient-gold-metal: #{$gradient-gold-metal};
+  --gradient-gold-text: #{$gradient-gold-text};
+
+  /* ---- 动态颜色的静态兜底（运行时由 applyTheme 按皮肤覆盖） ---- */
+  --color-primary: #{$ink};
+  /* 黑底元素（主按钮 / 激活 chip / 激活 tab）上的文字色 */
+  --color-primary-foreground: #ffffff;
+  --color-page-bg: #{$titanium-2};
+  --color-card-bg: #{$titanium-1};
+  --color-text: #{$ink};
+  --color-text-muted: #6b675e;
+  --color-divider: #{$titanium-edge};
+  --gradient-btn: #{$gradient-btn};
+  --page-surface-bg: var(--color-page-bg);
+  /* 状态语义色（与 applyTheme 的默认值及 abinbev 主题覆盖一致） */
+  --color-status-success: #13734a;
+  --color-status-pending: #ff7a00;
+  --color-status-failed: #ee0a24;
+}
+
+/**
+ * AB InBev skin (Bangladesh).
+ *
+ * These are **static tokens** (applyTheme only writes the dynamic colours), so
+ * the branded surfaces are overridden per data-skin:
+ * - Budweiser red / AB InBev navy / gold replace the inherited cream theme;
+ * - the accent scale is filled in because pages use the full -surface/-50 range
+ *   directly (only the accent base is written by applyTheme as inline style);
+ * - floor tints, the home header band, selected chips and the tab thumb get
+ *   the gold rule that appears throughout the reference site;
+ * - the member-card gradient becomes navy -> red -> gold.
+ *
+ * --color-accent itself is written inline by applyTheme and wins over this
+ * rule; everything here is the static fallback and the remaining scale.
+ */
+html[data-skin='abinbev'] {
+  --brand-red-deep: #7a1717;
+  --brand-red: #a22424;
+  --brand-amber: #c99a2e;
+  --brand-yellow: #f1d65f;
+  --brand-yellow-light: #ffe9a3;
+
+  /* Static fallbacks for the dynamic tokens written by applyTheme: keep the
+     first paint (before JS) in the AB palette instead of flashing cream. */
+  --color-primary: #a22424;
+  --color-page-bg: #f4f6f7;
+  --color-card-bg: #ffffff;
+  --color-text: #102f4c;
+  --color-text-muted: #6b7785;
+  --gradient-btn: linear-gradient(180deg, #b22a2a 0%, #a22424 100%);
+  --page-surface-bg: var(--color-page-bg);
+
+  --font-display: Georgia, 'Times New Roman', 'Noto Sans Bengali', serif;
+
+  --color-accent: #a22424;
+  --color-accent-dark: #7a1717;
+  --color-accent-light: #c65a5a;
+  --color-accent-surface: #f7e5e5;
+  --color-accent-600: #8f1d1d;
+  --color-accent-50: #fcf2f2;
+
+  /* Cool surfaces: the inherited titanium tokens are warm cream. */
+  --titanium-1: #ffffff;
+  --titanium-2: #f4f6f7;
+  --titanium-3: #e6ebef;
+  --titanium-edge: rgba(16, 47, 76, 0.08);
+  --titanium-shadow: 0 12px 30px -20px rgba(16, 47, 76, 0.22), 0 1px 2px rgba(16, 47, 76, 0.05);
+  /* Legacy neutral surfaces (skeletons, PIN pad, menu rows): keep them cool. */
+  --ink-50: #f7f9fa;
+  --ink-100: #e9eef2;
+  --ink-200: #cfd8e0;
+  /* Dark media fallbacks (About / App hero before the image paints). */
+  --night-1: #0b2136;
+  --night-2: #102f4c;
+  --night-3: #173c5c;
+  --color-divider: rgba(16, 47, 76, 0.08);
+  --color-placeholder: #8b96a1;
+  --color-chevron: #8b96a1;
+  --color-on-media-chip: rgba(6, 24, 40, 0.58);
+  --on-media-scrim: linear-gradient(180deg, rgba(4, 20, 36, 0) 34%, rgba(4, 20, 36, 0.82) 100%);
+  --color-scrim: rgba(4, 20, 36, 0.5);
+  --color-tabbar-bg: rgba(255, 255, 255, 0.94);
+
+  /* Floor palette: red -> gold -> navy -> teal -> blue -> violet. */
+  --floor-1: #a22424;
+  --floor-1-tint: #f7e5e5;
+  --floor-1-ink: #7a1717;
+  --floor-2: #c99a2e;
+  --floor-2-tint: #f8eed4;
+  --floor-2-ink: #6f4a08;
+  --floor-3: #102f4c;
+  --floor-3-tint: #e3eaf0;
+  --floor-3-ink: #0b2136;
+  --floor-4: #2f6f6a;
+  --floor-4-tint: #dcebe9;
+  --floor-4-ink: #17403d;
+  --floor-5: #345d9e;
+  --floor-5-tint: #e3e9f4;
+  --floor-5-ink: #1c3560;
+  --floor-6: #6e57d6;
+  --floor-6-tint: #e6e0fa;
+  --floor-6-ink: #3f2f8a;
+
+  --gradient-gold-metal: linear-gradient(135deg, #102f4c 0%, #a22424 55%, #f1d65f 100%);
+  --gradient-gold-text: linear-gradient(90deg, #102f4c, #a22424, #c99a2e);
+
+  /* Selected chips / bottom tab: gold rule from the reference site. */
+  --chip-active-shadow: inset 0 -3px 0 var(--brand-yellow);
+  --tabbar-thumb-shadow: inset 0 -3px 0 var(--brand-yellow);
+
+  /* Home header: navy club band with white copy and a gold greeting. */
+  --home-header-bg: linear-gradient(135deg, #102f4c 0%, #173c5c 58%, #0b2136 100%);
+  --home-header-inset: 12px;
+  --home-header-pad-x: 16px;
+  --home-header-text: #ffffff;
+  --home-header-meta: rgba(255, 255, 255, 0.72);
+  --home-header-accent: #f1d65f;
+  --home-header-bell-bg: rgba(255, 255, 255, 0.12);
+  --home-header-bell-shadow: none;
+  --home-avatar-bg: linear-gradient(135deg, #ffe9a3 0%, #f1d65f 45%, #c99a2e 100%);
+  --home-avatar-text: #102f4c;
+  --home-quick-invite-bg: linear-gradient(160deg, #b22a2a 0%, #a22424 100%);
+  --home-quick-gift-bg: linear-gradient(160deg, #173c5c 0%, #102f4c 100%);
+  --home-quick-label: #ffffff;
+
+  /* Member card back layer: cool blue with a navy edge. */
+  --ww-pass-card-back: #e3eaf0;
+  --ww-pass-card-back-edge: #102f4c;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/**
+ * Philips skin (Bangladesh, philips-bd.com).
+ *
+ * Static tokens not written by applyTheme: ice-blue white surfaces, Philips
+ * blue #0079C2 action colour, cyan #00A0E1 decorative accents and the navy
+ * #003A66 home header band. The palette mirrors the java01-vue `philips`
+ * theme so both H5 builds look like the same site.
+ *
+ * Cyan (`--brand-yellow`) is used for the tab rule / wordmark outline; the
+ * AA-safe blue (`--brand-amber`) carries amounts and emphasis on white cards.
+ */
+html[data-skin='philipsbd'] {
+  --brand-red-deep: #005a93;
+  --brand-red: #0079c2;
+  --brand-amber: #005a93;
+  --brand-yellow: #c7ebfb;
+  --brand-yellow-light: #e3f6ff;
+
+  /* Static fallbacks for applyTheme's dynamic tokens (pre-JS first paint). */
+  --color-primary: #0079c2;
+  --color-page-bg: #f2f8fc;
+  --color-card-bg: #ffffff;
+  --color-text: #102a43;
+  --color-text-muted: #5f6f7e;
+  --gradient-btn: linear-gradient(135deg, #0079c2 0%, #005a93 55%, #003a66 100%);
+  --page-surface-bg: var(--color-page-bg);
+
+  --font-display: 'Geist Variable', 'Noto Sans Bengali', sans-serif;
+
+  --color-accent: #0079c2;
+  --color-accent-dark: #005a93;
+  --color-accent-light: #3da3d9;
+  --color-accent-surface: #e3f2fb;
+  --color-accent-600: #006ba9;
+  --color-accent-50: #f2f8fc;
+
+  /* Ice-blue white surfaces (the inherited titanium tokens are warm cream). */
+  --titanium-1: #ffffff;
+  --titanium-2: #f2f8fc;
+  --titanium-3: #dce9f2;
+  --titanium-edge: rgba(16, 42, 67, 0.08);
+  --titanium-shadow: 0 12px 30px -20px rgba(16, 42, 67, 0.22), 0 1px 2px rgba(16, 42, 67, 0.05);
+  /* Legacy neutral surfaces (skeletons, PIN pad, menu rows): keep them cool. */
+  --ink-50: #f6fafd;
+  --ink-100: #e6f0f7;
+  --ink-200: #cbdde9;
+  /* Dark media fallbacks (About / App hero before the image paints). */
+  --night-1: #002a4d;
+  --night-2: #003a66;
+  --night-3: #005a93;
+  --color-divider: rgba(16, 42, 67, 0.08);
+  --color-placeholder: #7b8794;
+  --color-chevron: #7b8794;
+  --color-on-media-chip: rgba(0, 31, 58, 0.58);
+  --on-media-scrim: linear-gradient(180deg, rgba(0, 22, 40, 0) 34%, rgba(0, 22, 40, 0.84) 100%);
+  --color-scrim: rgba(0, 22, 40, 0.5);
+  --color-tabbar-bg: rgba(255, 255, 255, 0.94);
+
+  /* Auth page: deep-navy backdrop and scrim. */
+  --auth-bg: #001f3a;
+  --auth-bg-gradient: linear-gradient(160deg, #003a66 0%, #001f3a 100%);
+  --auth-brand-bg: rgba(0, 22, 40, 0.3);
+  --auth-scrim:
+    linear-gradient(180deg, rgba(0, 22, 40, 0.12) 0%, rgba(0, 22, 40, 0.64) 100%),
+    radial-gradient(80% 60% at 50% 30%, rgba(0, 22, 40, 0) 0%, rgba(0, 22, 40, 0.16) 100%);
+
+  /* Floor palette: Philips blue -> cyan -> navy -> teal -> steel -> violet. */
+  --floor-1: #0079c2;
+  --floor-1-tint: #e3f2fb;
+  --floor-1-ink: #005a93;
+  --floor-2: #00a0e1;
+  --floor-2-tint: #ddf3fc;
+  --floor-2-ink: #006b96;
+  --floor-3: #003a66;
+  --floor-3-tint: #e1ebf3;
+  --floor-3-ink: #002a4d;
+  --floor-4: #2f6f6a;
+  --floor-4-tint: #dcebe9;
+  --floor-4-ink: #17403d;
+  --floor-5: #345d9e;
+  --floor-5-tint: #e3e9f4;
+  --floor-5-ink: #1c3560;
+  --floor-6: #6e57d6;
+  --floor-6-tint: #e6e0fa;
+  --floor-6-ink: #3f2f8a;
+
+  --gradient-gold-metal: linear-gradient(135deg, #003a66 0%, #0079c2 55%, #00a0e1 100%);
+  --gradient-gold-text: linear-gradient(90deg, #003a66, #0079c2, #00a0e1);
+
+  /* Selected chips / bottom tab: cyan rule from the reference site. */
+  --chip-active-shadow: inset 0 -3px 0 var(--brand-yellow);
+  --tabbar-thumb-shadow: inset 0 -3px 0 var(--brand-yellow);
+
+  /* Home header: navy club band with white copy and a cyan greeting. */
+  --home-header-bg: linear-gradient(135deg, #003a66 0%, #005a93 58%, #002a4d 100%);
+  --home-header-inset: 12px;
+  --home-header-pad-x: 16px;
+  --home-header-text: #ffffff;
+  --home-header-meta: rgba(255, 255, 255, 0.72);
+  --home-header-accent: #c7ebfb;
+  --home-header-bell-bg: rgba(255, 255, 255, 0.12);
+  --home-header-bell-shadow: none;
+  --home-avatar-bg: linear-gradient(135deg, #e3f6ff 0%, #c7ebfb 45%, #3da3d9 100%);
+  --home-avatar-text: #102a43;
+  --home-quick-invite-bg: linear-gradient(135deg, #0079c2 0%, #005a93 100%);
+  --home-quick-gift-bg: linear-gradient(135deg, #005a93 0%, #003a66 100%);
+  --home-quick-label: #ffffff;
+
+  /* Member card back layer: pale blue with a Philips-blue edge. */
+  --ww-pass-card-back: #e1eff9;
+  --ww-pass-card-back-edge: #0079c2;
+}
+
+/**
+ * Rolex skin (Philippines, ph-rolex.com).
+ *
+ * Static tokens not written by applyTheme: warm ivory surfaces, Rolex green
+ * action colour, antique-gold accent scale, gold selection rules and the green
+ * home header band. Gold stays decorative (brand-yellow) or AA-safe (#8A671F).
+ */
+html[data-skin='rolex'] {
+  --brand-red-deep: #003d2c;
+  --brand-red: #00573f;
+  --brand-amber: #a37e2c;
+  --brand-yellow: #c9a227;
+  --brand-yellow-light: #e6cf7d;
+
+  /* Static fallbacks for applyTheme's dynamic tokens (pre-JS first paint). */
+  --color-primary: #00573f;
+  --color-page-bg: #f6f3ec;
+  --color-card-bg: #fffdf8;
+  --color-text: #12251f;
+  --color-text-muted: #646b66;
+  --gradient-btn: linear-gradient(180deg, #006a4b 0%, #00573f 100%);
+  --page-surface-bg: var(--color-page-bg);
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --color-accent: #8a671f;
+  --color-accent-dark: #6b4e12;
+  --color-accent-light: #c9a24a;
+  --color-accent-surface: #f3ebd8;
+  --color-accent-600: #7a5a17;
+  --color-accent-50: #faf6ea;
+
+  /* Warm luxury surfaces. */
+  --titanium-1: #fffdf8;
+  --titanium-2: #f6f3ec;
+  --titanium-3: #eae3d3;
+  --titanium-edge: rgba(18, 37, 31, 0.08);
+  --titanium-shadow: 0 12px 30px -20px rgba(18, 37, 31, 0.22), 0 1px 2px rgba(18, 37, 31, 0.05);
+  --ink-50: #f9f7f1;
+  --ink-100: #ece8dd;
+  --ink-200: #d8d2c3;
+  --night-1: #0b2a20;
+  --night-2: #123b2d;
+  --night-3: #18513d;
+  --color-divider: rgba(18, 37, 31, 0.1);
+  --color-placeholder: #8a908a;
+  --color-chevron: #8a908a;
+  --color-on-media-chip: rgba(6, 25, 18, 0.58);
+  --on-media-scrim: linear-gradient(180deg, rgba(3, 17, 11, 0) 34%, rgba(3, 17, 11, 0.84) 100%);
+  --color-scrim: rgba(3, 17, 11, 0.5);
+  --color-tabbar-bg: rgba(255, 253, 248, 0.94);
+
+  /* Auth page: deep-green backdrop and scrim (no AB navy). */
+  --auth-bg: #071d15;
+  --auth-bg-gradient: linear-gradient(160deg, #123b2d 0%, #071d15 100%);
+  --auth-brand-bg: rgba(3, 17, 11, 0.3);
+  --auth-scrim:
+    linear-gradient(180deg, rgba(3, 17, 11, 0.12) 0%, rgba(3, 17, 11, 0.64) 100%),
+    radial-gradient(80% 60% at 50% 30%, rgba(3, 17, 11, 0) 0%, rgba(3, 17, 11, 0.16) 100%);
+
+  /* Floor palette: Rolex green -> gold -> forest -> teal -> blue -> violet. */
+  --floor-1: #00573f;
+  --floor-1-tint: #e3efe9;
+  --floor-1-ink: #003d2c;
+  --floor-2: #c9a227;
+  --floor-2-tint: #f7f0d8;
+  --floor-2-ink: #6b4e12;
+  --floor-3: #123b2d;
+  --floor-3-tint: #e6ece7;
+  --floor-3-ink: #0b2a20;
+  --floor-4: #2f6f6a;
+  --floor-4-tint: #dcebe9;
+  --floor-4-ink: #17403d;
+  --floor-5: #345d9e;
+  --floor-5-tint: #e3e9f4;
+  --floor-5-ink: #1c3560;
+  --floor-6: #6e57d6;
+  --floor-6-tint: #e6e0fa;
+  --floor-6-ink: #3f2f8a;
+
+  --gradient-gold-metal: linear-gradient(135deg, #0b2a20 0%, #00573f 55%, #c9a227 100%);
+  --gradient-gold-text: linear-gradient(90deg, #0b2a20, #00573f, #a37e2c);
+
+  --chip-active-shadow: inset 0 -3px 0 var(--brand-yellow);
+  --tabbar-thumb-shadow: inset 0 -3px 0 var(--brand-yellow);
+
+  /* Home header: deep green club band with ivory copy and a gold greeting. */
+  --home-header-bg: linear-gradient(135deg, #0b2a20 0%, #123b2d 58%, #071d15 100%);
+  --home-header-inset: 12px;
+  --home-header-pad-x: 16px;
+  --home-header-text: #fffdf8;
+  --home-header-meta: rgba(255, 253, 248, 0.72);
+  --home-header-accent: #c9a227;
+  --home-header-bell-bg: rgba(255, 253, 248, 0.12);
+  --home-header-bell-shadow: none;
+  --home-avatar-bg: linear-gradient(135deg, #e6cf7d 0%, #c9a227 48%, #8a671f 100%);
+  --home-avatar-text: #12251f;
+  --home-quick-invite-bg: linear-gradient(160deg, #006a4b 0%, #00573f 100%);
+  --home-quick-gift-bg: linear-gradient(160deg, #8a671f 0%, #6b4e12 100%);
+  --home-quick-label: #ffffff;
+
+  /* Member card back layer: pale green with a Rolex-green edge. */
+  --ww-pass-card-back: #e3efe9;
+  --ww-pass-card-back-edge: #00573f;
+}
+
+/**
+ * Starbucks skin (Côte d'Ivoire, starbucks-ci.com).
+ *
+ * Static tokens not written by applyTheme: warm cream surfaces, Starbucks
+ * green #00704A action colour, espresso #1E3932 ink and champagne gold
+ * #C8A96A decoration. The palette mirrors the java01-vue `starbucks` theme;
+ * the darker gold #8A6D3B carries prices so white-card text stays AA-safe.
+ */
+html[data-skin='starbucksci'] {
+  --brand-red-deep: #1e3932;
+  --brand-red: #00704a;
+  --brand-amber: #8a6d3b;
+  --brand-yellow: #c8a96a;
+  --brand-yellow-light: #e8d7b8;
+
+  /* Static fallbacks for applyTheme's dynamic tokens (pre-JS first paint). */
+  --color-primary: #00704a;
+  --color-page-bg: #f2f0eb;
+  --color-card-bg: #ffffff;
+  --color-text: #1e3932;
+  --color-text-muted: #6b6b6b;
+  --gradient-btn: linear-gradient(135deg, #00704a 0%, #1e3932 100%);
+  --page-surface-bg: var(--color-page-bg);
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --color-accent: #8a6d3b;
+  --color-accent-dark: #6b4e12;
+  --color-accent-light: #c8a96a;
+  --color-accent-surface: #f3ecdd;
+  --color-accent-600: #7a5a17;
+  --color-accent-50: #faf7ef;
+
+  /* Warm cream surfaces. */
+  --titanium-1: #ffffff;
+  --titanium-2: #f2f0eb;
+  --titanium-3: #e6e1d8;
+  --titanium-edge: rgba(30, 57, 50, 0.08);
+  --titanium-shadow: 0 12px 30px -20px rgba(30, 57, 50, 0.22), 0 1px 2px rgba(30, 57, 50, 0.05);
+  /* Legacy neutral surfaces (skeletons, PIN pad, menu rows). */
+  --ink-50: #faf9f6;
+  --ink-100: #eeebe4;
+  --ink-200: #d9d3c7;
+  /* Dark media fallbacks (About / App hero before the image paints). */
+  --night-1: #0f2a24;
+  --night-2: #1e3932;
+  --night-3: #2c4d44;
+  --color-divider: rgba(30, 57, 50, 0.08);
+  --color-placeholder: #8a8a8a;
+  --color-chevron: #8a8a8a;
+  --color-on-media-chip: rgba(15, 42, 36, 0.58);
+  --on-media-scrim: linear-gradient(180deg, rgba(10, 30, 24, 0) 34%, rgba(10, 30, 24, 0.84) 100%);
+  --color-scrim: rgba(10, 30, 24, 0.5);
+  --color-tabbar-bg: rgba(255, 255, 255, 0.94);
+
+  /* Auth page: deep espresso-green backdrop and scrim. */
+  --auth-bg: #0f2a24;
+  --auth-bg-gradient: linear-gradient(160deg, #1e3932 0%, #0f2a24 100%);
+  --auth-brand-bg: rgba(15, 42, 36, 0.3);
+  --auth-scrim:
+    linear-gradient(180deg, rgba(15, 42, 36, 0.12) 0%, rgba(15, 42, 36, 0.64) 100%),
+    radial-gradient(80% 60% at 50% 30%, rgba(15, 42, 36, 0) 0%, rgba(15, 42, 36, 0.16) 100%);
+
+  /* Floor palette: Starbucks green -> gold -> espresso -> teal -> blue -> violet. */
+  --floor-1: #00704a;
+  --floor-1-tint: #e3f1ea;
+  --floor-1-ink: #1e3932;
+  --floor-2: #c8a96a;
+  --floor-2-tint: #f6f0e2;
+  --floor-2-ink: #6b4e12;
+  --floor-3: #1e3932;
+  --floor-3-tint: #e6ebe8;
+  --floor-3-ink: #0f2a24;
+  --floor-4: #2f6f6a;
+  --floor-4-tint: #dcebe9;
+  --floor-4-ink: #17403d;
+  --floor-5: #345d9e;
+  --floor-5-tint: #e3e9f4;
+  --floor-5-ink: #1c3560;
+  --floor-6: #6e57d6;
+  --floor-6-tint: #e6e0fa;
+  --floor-6-ink: #3f2f8a;
+
+  --gradient-gold-metal: linear-gradient(135deg, #1e3932 0%, #00704a 55%, #c8a96a 100%);
+  --gradient-gold-text: linear-gradient(90deg, #1e3932, #00704a, #c8a96a);
+
+  /* Selected chips / bottom tab: champagne-gold rule. */
+  --chip-active-shadow: inset 0 -3px 0 var(--brand-yellow);
+  --tabbar-thumb-shadow: inset 0 -3px 0 var(--brand-yellow);
+
+  /* Home header: espresso-green club band with ivory copy and a gold greeting. */
+  --home-header-bg: linear-gradient(135deg, #0f2a24 0%, #1e3932 58%, #0b1f1a 100%);
+  --home-header-inset: 12px;
+  --home-header-pad-x: 16px;
+  --home-header-text: #fffdf8;
+  --home-header-meta: rgba(255, 253, 248, 0.72);
+  --home-header-accent: #e8d7b8;
+  --home-header-bell-bg: rgba(255, 253, 248, 0.12);
+  --home-header-bell-shadow: none;
+  --home-avatar-bg: linear-gradient(135deg, #f2e6cf 0%, #e8d7b8 45%, #c8a96a 100%);
+  --home-avatar-text: #1e3932;
+  --home-quick-invite-bg: linear-gradient(135deg, #00704a 0%, #1e3932 100%);
+  --home-quick-gift-bg: linear-gradient(135deg, #8a6d3b 0%, #6b4e12 100%);
+  --home-quick-label: #ffffff;
+
+  /* Member card back layer: pale green with a Starbucks-green edge. */
+  --ww-pass-card-back: #e3f1ea;
+  --ww-pass-card-back-edge: #00704a;
+}
+
+/**
+ * Dove (Senegal · fr): palette sampled from the Dove wordmark background
+ * (#49221B espresso brown) with warm cream surfaces and champagne-gold
+ * decoration. Primary #4A2318 keeps 13.59:1 contrast against white text;
+ * accent #8A5A2B keeps 5.87:1 against white cards.
+ */
+html[data-skin='dove'] {
+  --brand-red-deep: #33160e;
+  --brand-red: #4a2318;
+  --brand-amber: #8a5a2b;
+  --brand-yellow: #e8d7b8;
+  --brand-yellow-light: #f6ecdb;
+
+  /* Static fallbacks for applyTheme's dynamic tokens (pre-JS first paint). */
+  --color-primary: #4a2318;
+  --color-page-bg: #fbf6f0;
+  --color-card-bg: #ffffff;
+  --color-text: #3a1e15;
+  --color-text-muted: #6e5a50;
+  --gradient-btn: linear-gradient(180deg, #4a2318 0%, #33160e 100%);
+  --page-surface-bg: var(--color-page-bg);
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --color-accent: #8a5a2b;
+  --color-accent-dark: #6b4220;
+  --color-accent-light: #c8a96a;
+  --color-accent-surface: #f4ece1;
+  --color-accent-600: #714725;
+  --color-accent-50: #fbf7f1;
+
+  /* Warm cream surfaces. */
+  --titanium-1: #ffffff;
+  --titanium-2: #fbf6f0;
+  --titanium-3: #efe5d8;
+  --titanium-edge: rgba(58, 30, 21, 0.08);
+  --titanium-shadow: 0 12px 30px -20px rgba(58, 30, 21, 0.22), 0 1px 2px rgba(58, 30, 21, 0.05);
+  /* Legacy neutral surfaces (skeletons, PIN pad, menu rows). */
+  --ink-50: #fdfaf6;
+  --ink-100: #f3ece3;
+  --ink-200: #e2d5c8;
+  /* Dark media fallbacks (About / App hero before the image paints). */
+  --night-1: #24100a;
+  --night-2: #3a1e15;
+  --night-3: #543022;
+  --color-divider: rgba(58, 30, 21, 0.08);
+  --color-placeholder: #8a756a;
+  --color-chevron: #8a756a;
+  --color-on-media-chip: rgba(36, 16, 10, 0.58);
+  --on-media-scrim: linear-gradient(180deg, rgba(36, 16, 10, 0) 34%, rgba(36, 16, 10, 0.84) 100%);
+  --color-scrim: rgba(36, 16, 10, 0.5);
+  --color-tabbar-bg: rgba(255, 255, 255, 0.94);
+
+  /* Auth page: espresso-brown backdrop and scrim. */
+  --auth-bg: #24100a;
+  --auth-bg-gradient: linear-gradient(160deg, #4a2318 0%, #24100a 100%);
+  --auth-brand-bg: rgba(36, 16, 10, 0.3);
+  --auth-scrim:
+    linear-gradient(180deg, rgba(36, 16, 10, 0.12) 0%, rgba(36, 16, 10, 0.64) 100%),
+    radial-gradient(80% 60% at 50% 30%, rgba(36, 16, 10, 0) 0%, rgba(36, 16, 10, 0.16) 100%);
+
+  /* Floor palette: Dove brown -> champagne -> espresso -> cocoa -> amber -> plum. */
+  --floor-1: #4a2318;
+  --floor-1-tint: #f4e9e2;
+  --floor-1-ink: #3a1e15;
+  --floor-2: #c8a96a;
+  --floor-2-tint: #f6f0e2;
+  --floor-2-ink: #6b4e12;
+  --floor-3: #33160e;
+  --floor-3-tint: #e9ded8;
+  --floor-3-ink: #24100a;
+  --floor-4: #8a5a2b;
+  --floor-4-tint: #f1e6d8;
+  --floor-4-ink: #5c3a1a;
+  --floor-5: #6d4c41;
+  --floor-5-tint: #ece4e0;
+  --floor-5-ink: #3e2723;
+  --floor-6: #6e57d6;
+  --floor-6-tint: #e6e0fa;
+  --floor-6-ink: #3f2f8a;
+
+  --gradient-gold-metal: linear-gradient(135deg, #33160e 0%, #4a2318 55%, #c8a96a 100%);
+  --gradient-gold-text: linear-gradient(90deg, #33160e, #4a2318, #c8a96a);
+
+  /* Selected chips / bottom tab: champagne-gold rule. */
+  --chip-active-shadow: inset 0 -3px 0 var(--brand-yellow);
+  --tabbar-thumb-shadow: inset 0 -3px 0 var(--brand-yellow);
+
+  /* Home header: espresso-brown club band with ivory copy and a gold greeting. */
+  --home-header-bg: linear-gradient(135deg, #24100a 0%, #4a2318 58%, #1c0b07 100%);
+  --home-header-inset: 12px;
+  --home-header-pad-x: 16px;
+  --home-header-text: #fffdf8;
+  --home-header-meta: rgba(255, 253, 248, 0.72);
+  --home-header-accent: #e8d7b8;
+  --home-header-bell-bg: rgba(255, 253, 248, 0.12);
+  --home-header-bell-shadow: none;
+  --home-avatar-bg: linear-gradient(135deg, #f2e6cf 0%, #e8d7b8 45%, #c8a96a 100%);
+  --home-avatar-text: #3a1e15;
+  --home-quick-invite-bg: linear-gradient(135deg, #4a2318 0%, #33160e 100%);
+  --home-quick-gift-bg: linear-gradient(135deg, #8a5a2b 0%, #6b4220 100%);
+  --home-quick-label: #ffffff;
+
+  /* Member card back layer: pale cocoa with a Dove-brown edge. */
+  --ww-pass-card-back: #f4e9e2;
+  --ww-pass-card-back-edge: #4a2318;
+}

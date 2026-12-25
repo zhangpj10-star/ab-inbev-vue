@@ -1,0 +1,251 @@
+/**
+ * 全局重置 + 富文本（Quill ql-*）排版 + 通用约定。
+ *
+ * 颜色一律走 CSS 变量（--color-* / --titanium-* / --floor-*），禁止在这里
+ * 写死品牌色 —— 皮肤/主题只给变量，落不落到具体值由 applyTheme 决定。
+ */
+@use './tokens.scss';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: var(--color-page-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  /* 版心 450px：超出部分留奶油底（与 java01-vue Layout 一致）。 */
+  max-width: var(--content-max);
+  margin: 0 auto !important;
+  color: var(--color-text);
+  background: var(--page-surface-bg, var(--color-page-bg));
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: var(--leading-relaxed);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  background: var(--page-surface-bg, var(--color-page-bg));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+  border: 0;
+  background: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-placeholder);
+}
+
+/* 全局隐藏滚动条（移动端 App 形态） */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none;
+}
+
+/* 章节头里的斜体强调词（一个词斜体染强调色；WwSectionHead 的约定） */
+.ww-em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+/* 正文容器：富文本与普通段落共用同一套版式。
+ * 后台 Quill 产出 `ql-align-*` / `ql-indent-*` 类名（不是内联样式），
+ * 这里负责把它们翻译成排版；vant 与重置样式会把 h1-h3/ul/ol 抹平，
+ * 不在这个容器里补回来，运营写的列表和标题在线上会塌成普通段落。 */
+.ww-richtext {
+  word-break: break-word;
+  font-size: 14px;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0.6em 0 0.4em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  h1 {
+    font-size: 1.4em;
+  }
+
+  h2 {
+    font-size: 1.2em;
+  }
+
+  h3 {
+    font-size: 1.05em;
+  }
+
+  p {
+    margin: 0.4em 0;
+  }
+
+  ul,
+  ol {
+    margin: 0.4em 0;
+    padding-left: 1.6em;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li {
+    margin: 0.2em 0;
+  }
+
+  blockquote {
+    margin: 0.6em 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--color-accent-surface);
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+}
+
+.ql-align-center {
+  text-align: center;
+}
+
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+
+@for $i from 1 through 8 {
+  .ql-indent-#{$i} {
+    padding-left: #{$i * 1.5}em;
+  }
+}
+
+/* Vant 的浮层默认按视口定位；版心是 450px 居中的一条，弹层与 toast
+ * 要对齐版心，否则宽屏下会错位到屏幕中央。 */
+.van-toast {
+  left: 50% !important;
+  right: auto !important;
+  max-width: calc(var(--content-max) * 0.9);
+  transform: translateX(-50%) !important;
+  /* toast 只做提示，不能挡住下面的刷新/复制按钮。 */
+  pointer-events: none;
+}
+
+.van-toast--middle {
+  transform: translate(-50%, -50%) !important;
+}
+
+.van-toast--text {
+  z-index: 999999999 !important;
+}
+
+.van-popup--center {
+  width: 80%;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  max-width: calc(var(--content-max) * 0.9) !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.van-popup--bottom,
+.van-popup--top {
+  left: max(0px, calc((100vw - var(--content-max)) / 2)) !important;
+  right: auto !important;
+}
+
+.van-overlay {
+  width: 100% !important;
+  max-width: var(--content-max) !important;
+  left: max(0px, calc((100vw - var(--content-max)) / 2)) !important;
+  right: auto !important;
+}
+
+[class*='van-hairline']:after {
+  display: none !important;
+}

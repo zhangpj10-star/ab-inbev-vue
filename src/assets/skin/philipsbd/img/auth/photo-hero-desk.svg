@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" role="img" aria-label="Concierge desk">
+  <!-- 自制占位图（待替换为实拍/采买摄影图，清单见 doc/assets-pending.md）：
+       Philips 品牌化的前台——前台木桌 + 品牌蓝拱背景 + 铃铛 / 花瓶 / 绿植；
+       底部自然压暗，保证「SERVICE HOURS」等白字可读。
+       待替换素材：auth/photo-hero-desk（忘记密码 hero 卡，1560×1120 实拍）。
+       构图要求：前台木桌 + 蓝拱背景 + 门铃/花瓶/绿植；与 photo-hero-lobby 同一空间、
+       同一色温（象牙白 + 木色 + 品牌红/白）；文字安全区在左下 1/3。 -->
+  <defs>
+    <linearGradient id="desk-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#faf6ee"/>
+      <stop offset="1" stop-color="#ece4d5"/>
+    </linearGradient>
+    <linearGradient id="desk-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3ab7c"/>
+      <stop offset="1" stop-color="#bd9364"/>
+    </linearGradient>
+    <linearGradient id="desk-arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0079c2"/>
+      <stop offset="1" stop-color="#005a93"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="780" height="520" fill="url(#desk-wall)"/>
+
+  <!-- 背景拱门：品牌红门洞，做三层纵深（外拱亮红 → 内拱深红 → 门洞暗红），
+       单层平色会糊成一块红，读不出「拱」。 -->
+  <path d="M282 380V196a106 106 0 0 1 212 0v184z" fill="url(#desk-arch)"/>
+  <path d="M316 380V214a72 72 0 0 1 144 0v166z" fill="#005a93" opacity="0.92"/>
+  <path d="M344 380V236a44 44 0 0 1 88 0v144z" fill="#003a66" opacity="0.95"/>
+
+  <!-- 左墙置物架 + 小物 -->
+  <rect x="56" y="150" width="126" height="176" rx="10" fill="#eaddc6"/>
+  <rect x="56" y="218" width="126" height="5" fill="#d5c4a8"/>
+  <rect x="56" y="288" width="126" height="5" fill="#d5c4a8"/>
+  <circle cx="96" cy="192" r="13" fill="#c9a77e"/>
+  <rect x="122" y="172" width="34" height="42" rx="6" fill="#bb9061"/>
+
+  <!-- 前台桌：桌面 + 前挡板 + 踢脚 -->
+  <rect x="112" y="372" width="556" height="24" rx="10" fill="url(#desk-wood)"/>
+  <rect x="132" y="396" width="516" height="112" rx="6" fill="#dcba8b"/>
+  <rect x="132" y="396" width="516" height="112" rx="6" fill="#102a43" opacity="0.05"/>
+  <rect x="132" y="458" width="516" height="50" fill="#b9976d" opacity="0.85"/>
+
+  <!-- 桌面摆件：花瓶干花（左） + 台铃（中） + 台灯（右） -->
+  <path d="M252 372h40l-6 40h-28z" fill="#f0e7d9"/>
+  <path d="M272 372V300" stroke="#6b5a44" stroke-width="5" stroke-linecap="round"/>
+  <path d="M272 336c-18-4-28-16-28-34 18 0 28 11 28 34z" fill="#c79a6b"/>
+  <path d="M272 324c16-4 26-15 26-32-16 0-26 10-26 32z" fill="#d8ac7a"/>
+  <path d="M258 300l-13-17M286 300l15-19M272 292l-2-22" stroke="#a5754a" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M452 360c0-9 9-16 20-16s20 7 20 16z" fill="#8ed4ef"/>
+  <circle cx="472" cy="348" r="4" fill="#8a6c2f"/>
+  <rect x="446" y="360" width="52" height="10" rx="5" fill="#c49a45"/>
+
+  <!-- 一盏小台灯（灯罩 + 灯杆 + 底座） -->
+  <path d="M582 356h52l-8-26h-36z" fill="#3a352f"/>
+  <path d="M608 356v10" stroke="#3a352f" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="608" cy="369" rx="17" ry="4" fill="#3a352f"/>
+
+  <!-- 右下绿植（与大厅同款橄榄色调） -->
+  <ellipse cx="722" cy="474" rx="48" ry="13" fill="#102a43" opacity="0.12"/>
+  <path d="M700 480h44l-6 40h-32z" fill="#ffffff"/>
+  <path d="M700 480h44l-3 14h-38z" fill="#9dd8ef" opacity="0.7"/>
+  <path d="M722 480V354" stroke="#5c4a37" stroke-width="7" stroke-linecap="round"/>
+  <path d="M722 384c-22-6-35-22-36-46 24 1 36 17 36 46z" fill="#55684c"/>
+  <path d="M720 356c19-5 30-19 32-40-21 1-32 15-32 40z" fill="#637757"/>
+
+  <!-- 景深与压暗：拱灯暖光 + 四周暗角 + 底部压暗（白字可读）。
+       三层都画在图形之上，替换实拍图后由 CSS 的 on-media-scrim 承担。 -->
+  <defs>
+    <radialGradient id="desk-light" cx="0.5" cy="0.22" r="0.75">
+      <stop offset="0" stop-color="#eaf7fd" stop-opacity="0.42"/>
+      <stop offset="0.65" stop-color="#eaf7fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="desk-vig" cx="0.5" cy="0.46" r="0.8">
+      <stop offset="0.6" stop-color="#102a43" stop-opacity="0"/>
+      <stop offset="1" stop-color="#102a43" stop-opacity="0.22"/>
+    </radialGradient>
+    <linearGradient id="desk-bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.55" stop-color="#102a43" stop-opacity="0"/>
+      <stop offset="1" stop-color="#102a43" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="780" height="520" fill="url(#desk-light)"/>
+  <rect width="780" height="520" fill="url(#desk-vig)"/>
+  <rect width="780" height="520" fill="url(#desk-bottom)"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Daily check-in">
+  <!-- 自制占位图（待替换为 3D 渲染图，清单见 doc/assets-pending.md）：日历 + 对勾徽标。
+       等距 3D 三件套：渐变（面/侧两档）、视角（顶面 + 侧厚）、软阴影。 -->
+  <defs>
+    <linearGradient id="cc-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eee6d8"/>
+    </linearGradient>
+    <linearGradient id="cc-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8cdb9"/>
+      <stop offset="1" stop-color="#b3a68f"/>
+    </linearGradient>
+    <linearGradient id="cc-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e8b67"/>
+      <stop offset="1" stop-color="#005a3c"/>
+    </linearGradient>
+    <radialGradient id="cc-check" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#9dc48b"/>
+      <stop offset="0.55" stop-color="#7d9d6b"/>
+      <stop offset="1" stop-color="#547246"/>
+    </radialGradient>
+    <radialGradient id="cc-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1e3932" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#1e3932" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="85" rx="30" ry="8" fill="url(#cc-sh)"/>
+
+  <!-- 侧厚（先画下移的暗面，露出底缘） -->
+  <rect x="20" y="25" width="56" height="55" rx="11" fill="url(#cc-side)"/>
+  <!-- 正面 -->
+  <rect x="20" y="18" width="56" height="55" rx="11" fill="url(#cc-face)"/>
+  <!-- 顶部标题带 -->
+  <path d="M20 29c0-6.1 4.9-11 11-11h34c6.1 0 11 4.9 11 11v3H20v-3Z" fill="url(#cc-band)"/>
+  <path d="M20 29c0-6.1 4.9-11 11-11h34c6.1 0 11 4.9 11 11v1H20v-1Z" fill="#bfe0d4" opacity="0.55"/>
+  <!-- 装订环 -->
+  <rect x="31" y="9" width="5" height="15" rx="2.5" fill="#b98b5e"/>
+  <rect x="60" y="9" width="5" height="15" rx="2.5" fill="#b98b5e"/>
+  <rect x="32" y="10" width="1.6" height="13" rx="0.8" fill="#ddc8a4" opacity="0.9"/>
+  <rect x="61" y="10" width="1.6" height="13" rx="0.8" fill="#ddc8a4" opacity="0.9"/>
+
+  <!-- 日期格（3×2 小格，其中一个为对勾让位） -->
+  <g fill="#cfc9bd">
+    <rect x="30" y="42" width="10" height="8" rx="2.5"/>
+    <rect x="44" y="42" width="10" height="8" rx="2.5"/>
+    <rect x="58" y="42" width="10" height="8" rx="2.5"/>
+    <rect x="30" y="56" width="10" height="8" rx="2.5"/>
+  </g>
+
+  <!-- 对勾徽标（右下角、悬浮出正面，3D 感） -->
+  <circle cx="70" cy="67" r="14" fill="#44603c" opacity="0.35"/>
+  <circle cx="69" cy="65.5" r="13.5" fill="url(#cc-check)"/>
+  <circle cx="64.5" cy="60.5" r="4" fill="#ffffff" opacity="0.22"/>
+  <path
+    d="m63 65.8 4 4 8-8.4"
+    stroke="#ffffff"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+</svg>
