@@ -114,6 +114,18 @@ export const skins = {
     brandName: 'Dove',
     brandMark: 'Dove',
   },
+
+  /** Dove · dove.finance-rwd.com · en (same brand as `dove`, Rwanda tenant) */
+  doverwd: {
+    assetDir: 'doverwd',
+    themeId: 'dove',
+    layoutId: 'skinSix',
+    tenantId: 'rwanda',
+    locale: 'en',
+    appTitle: 'Dove',
+    brandName: 'Dove',
+    brandMark: 'Dove',
+  },
 }
 
 export function getSkinApiEnvKey(skin = DEFAULT_SKIN) {

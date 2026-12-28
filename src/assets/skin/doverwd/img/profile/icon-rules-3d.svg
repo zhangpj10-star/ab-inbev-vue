@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Platform rules">
+  <!-- 自制占位图（待替换为 3D 渲染图）：规则文书 + 印章（平台规则）。
+       等距 3D 三件套：渐变（纸面 / 侧厚）、视角（折角）、软阴影。 -->
+  <defs>
+    <linearGradient id="rl-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9e0d2"/>
+    </linearGradient>
+    <linearGradient id="rl-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc4ae"/>
+      <stop offset="1" stop-color="#ab9e86"/>
+    </linearGradient>
+    <linearGradient id="rl-fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3ede2"/>
+      <stop offset="1" stop-color="#dcd2c2"/>
+    </linearGradient>
+    <radialGradient id="rl-seal" cx="0.35" cy="0.3" r="0.95">
+      <stop offset="0" stop-color="#cfddd6"/>
+      <stop offset="0.6" stop-color="#00573f"/>
+      <stop offset="1" stop-color="#003d2c"/>
+    </radialGradient>
+    <radialGradient id="rl-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#12251f" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#12251f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="84" rx="30" ry="8" fill="url(#rl-sh)"/>
+
+  <!-- 纸张：侧厚 + 正面（右上角折角） -->
+  <path d="M24 20h40l12 12v48a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="url(#rl-side)" transform="translate(0 4)"/>
+  <path d="M24 16h38l14 14v48a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="url(#rl-face)"/>
+  <path d="M62 16l14 14H66a4 4 0 0 1-4-4z" fill="url(#rl-fold)"/>
+  <path d="M62 16l14 14" stroke="#c9bda9" stroke-width="1.2" fill="none"/>
+
+  <!-- 规则文本行（标题深、正文浅） -->
+  <rect x="28" y="30" width="26" height="5" rx="2.5" fill="#6b675e"/>
+  <rect x="28" y="40" width="40" height="3.6" rx="1.8" fill="#cfc9bd"/>
+  <rect x="28" y="47.6" width="36" height="3.6" rx="1.8" fill="#cfc9bd"/>
+  <rect x="28" y="55.2" width="40" height="3.6" rx="1.8" fill="#cfc9bd"/>
+  <rect x="28" y="62.8" width="22" height="3.6" rx="1.8" fill="#cfc9bd"/>
+
+  <!-- 项目符号 -->
+  <circle cx="31" cy="49.4" r="1.8" fill="#00573f"/>
+  <circle cx="31" cy="57" r="1.8" fill="#e8b445"/>
+  <circle cx="31" cy="64.6" r="1.8" fill="#7d9d6b"/>
+
+  <!-- 印章（悬浮右下，3D 感） -->
+  <circle cx="68" cy="64" r="13.5" fill="#003d2c" opacity="0.35"/>
+  <circle cx="67" cy="62.5" r="13" fill="url(#rl-seal)"/>
+  <circle cx="62.8" cy="58.2" r="3.6" fill="#fff" opacity="0.28"/>
+  <path d="m61.6 62.4 3.6 3.6 7.2-7.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

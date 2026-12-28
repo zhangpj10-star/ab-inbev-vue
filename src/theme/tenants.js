@@ -70,4 +70,18 @@ export const tenants = {
     currencyCode: 'UGX',
     currencySpace: true,
   },
+
+  /**
+   * Rwanda: +250 / FRw / RWF / Africa/Kigali (UTC+2, no DST) / English.
+   * `walletOnly` is intentionally not set: that flag carries the Philippine
+   * e-wallet rule (10 digits starting with 9), which would reject Rwandan
+   * 0-prefixed 9-digit mobile numbers.
+   */
+  rwanda: {
+    dialCode: '250',
+    timezone: 'Africa/Kigali',
+    currencySymbol: 'FRw',
+    currencyCode: 'RWF',
+    currencySpace: true,
+  },
 }

@@ -5,6 +5,7 @@
 PNPM ?= pnpm
 
 .PHONY: help install dev dev-abinbev dev-philips dev-rolex dev-starbucks-ci build build-abinbev build-philips build-rolex build-starbucks-ci \
+        dev-rolexsn build-rolexsn dev-dove build-dove dev-uganda build-uganda dev-doverwd build-doverwd \
         preview test format format-check verify pending-assets clean zip
 
 # Default target: show help when `make` is called without arguments.
@@ -85,3 +86,9 @@ dev-uganda: ## Dev server: uganda.payaiu.com · Dove · en
 
 build-uganda: ## Build: uganda.payaiu.com · Dove
 	$(PNPM) build:prod:uganda:uganda
+
+dev-doverwd: ## Dev server: dove.finance-rwd.com · Dove · en
+	$(PNPM) dev:rwanda:doverwd
+
+build-doverwd: ## Build: dove.finance-rwd.com · Dove
+	$(PNPM) build:prod:rwanda:doverwd
