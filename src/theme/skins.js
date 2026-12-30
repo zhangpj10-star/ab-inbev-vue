@@ -126,6 +126,18 @@ export const skins = {
     brandName: 'Dove',
     brandMark: 'Dove',
   },
+
+  /** Dove · dove.finance-vn.com · vi (same brand as `dove`, Vietnam tenant) */
+  dovevn: {
+    assetDir: 'dovevn',
+    themeId: 'dove',
+    layoutId: 'skinSix',
+    tenantId: 'vietnam',
+    locale: 'vi',
+    appTitle: 'Dove',
+    brandName: 'Dove',
+    brandMark: 'Dove',
+  },
 }
 
 export function getSkinApiEnvKey(skin = DEFAULT_SKIN) {

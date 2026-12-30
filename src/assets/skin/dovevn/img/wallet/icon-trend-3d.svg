@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Credits trend">
+  <!-- 自制占位图（待替换为 3D 渲染图）：增长柱 + 趋势箭头（流水趋势）。
+       等距 3D 三件套：渐变（柱面 / 箭头）、视角（顶面 + 基座）、软阴影。 -->
+  <defs>
+    <linearGradient id="tr-bar1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7c9ee"/>
+      <stop offset="1" stop-color="#7d9bd9"/>
+    </linearGradient>
+    <linearGradient id="tr-bar2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb0ea"/>
+      <stop offset="1" stop-color="#2f6f5a"/>
+    </linearGradient>
+    <linearGradient id="tr-bar3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa595"/>
+      <stop offset="1" stop-color="#12251f"/>
+    </linearGradient>
+    <linearGradient id="tr-base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6ded0"/>
+    </linearGradient>
+    <linearGradient id="tr-arrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9dc48b"/>
+      <stop offset="1" stop-color="#547246"/>
+    </linearGradient>
+    <radialGradient id="tr-sh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#12251f" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#12251f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 软阴影 -->
+  <ellipse cx="48" cy="84" rx="31" ry="8" fill="url(#tr-sh)"/>
+
+  <!-- 基座 -->
+  <path d="M18 72l10-6h50l-10 6z" fill="url(#tr-base)"/>
+  <rect x="18" y="72" width="60" height="5" rx="2" fill="#d8cdb9"/>
+  <path d="M78 72l10-6v5l-10 6z" fill="#b3a68f"/>
+
+  <!-- 柱体（三层递进） -->
+  <g>
+    <path d="M28 50l6-4h9l-6 4z" fill="#e9f1ed"/>
+    <rect x="28" y="50" width="9" height="22" fill="url(#tr-bar1)"/>
+    <path d="M37 50l6-4v22l-6 4z" fill="#3e7a65"/>
+  </g>
+  <g>
+    <path d="M46 38l6-4h9l-6 4z" fill="#e9f1ed"/>
+    <rect x="46" y="38" width="9" height="34" fill="url(#tr-bar2)"/>
+    <path d="M55 38l6-4v34l-6 4z" fill="#3d66b8"/>
+  </g>
+  <g>
+    <path d="M64 26l6-4h9l-6 4z" fill="#e9f1ed"/>
+    <rect x="64" y="26" width="9" height="46" fill="url(#tr-bar3)"/>
+    <path d="M73 26l6-4v46l-6 4z" fill="#2a4a90"/>
+  </g>
+
+  <!-- 趋势箭头（右上） -->
+  <path
+    d="M22 40c12 0 20-6 26-14"
+    fill="none"
+    stroke="url(#tr-arrow)"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path d="M44 22.4 50.6 24 45.8 29z" fill="#547246"/>
+</svg>

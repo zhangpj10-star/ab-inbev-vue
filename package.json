@@ -27,7 +27,9 @@
     "dev:uganda:uganda": "cross-env VITE_SKIN=uganda vite",
     "build:prod:uganda:uganda": "cross-env VITE_SKIN=uganda vite build --mode production",
     "dev:rwanda:doverwd": "cross-env VITE_SKIN=doverwd vite",
-    "build:prod:rwanda:doverwd": "cross-env VITE_SKIN=doverwd vite build --mode production"
+    "build:prod:rwanda:doverwd": "cross-env VITE_SKIN=doverwd vite build --mode production",
+    "dev:vietnam:dovevn": "cross-env VITE_SKIN=dovevn vite",
+    "build:prod:vietnam:dovevn": "cross-env VITE_SKIN=dovevn vite build --mode production"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",

@@ -84,4 +84,18 @@ export const tenants = {
     currencyCode: 'RWF',
     currencySpace: true,
   },
+
+  /**
+   * Vietnam: +84 / ₫ / VND / Asia/Ho_Chi_Minh (UTC+7, no DST) / Vietnamese.
+   * `walletOnly` is intentionally not set: that flag carries the Philippine
+   * e-wallet rule (10 digits starting with 9), which does not match Vietnamese
+   * bank accounts.
+   */
+  vietnam: {
+    dialCode: '84',
+    timezone: 'Asia/Ho_Chi_Minh',
+    currencySymbol: '₫',
+    currencyCode: 'VND',
+    currencySpace: false,
+  },
 }

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 810" width="1080" height="810" role="img" aria-label="Private office">
+  <!-- 自制占位图（待替换为实拍摄影图，清单见 doc/assets-pending.md）：独立办公室 + 书桌 + 台灯 + 挂画。 -->
+  <defs>
+    <linearGradient id="room3-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1e7d3"/>
+      <stop offset="1" stop-color="#e3d5b9"/>
+    </linearGradient>
+    <linearGradient id="room3-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a98457"/>
+      <stop offset="1" stop-color="#8d6a42"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="810" fill="url(#room3-wall)"/>
+  <rect y="640" width="1080" height="170" fill="url(#room3-floor)"/>
+
+  <!-- 右墙拱龛 -->
+  <path d="M760 640V300a70 70 0 0 1 140 0v340z" fill="#e8dcc5"/>
+  <path d="M784 640V320a46 46 0 0 1 92 0v320z" fill="#c6ae8a"/>
+  <ellipse cx="830" cy="612" rx="26" ry="12" fill="#c9a227"/>
+
+  <!-- 挂画 -->
+  <rect x="116" y="120" width="220" height="150" rx="6" fill="#f7f1e7"/>
+  <rect x="130" y="134" width="192" height="122" rx="4" fill="#d4eceb"/>
+  <path d="M130 226l60-52 40 30 52-44 40 34v42z" fill="#6f7f5c"/>
+
+  <!-- 书桌 -->
+  <ellipse cx="470" cy="712" rx="330" ry="30" fill="#12251f" opacity="0.10"/>
+  <rect x="180" y="548" width="600" height="28" rx="12" fill="#c69a66"/>
+  <rect x="216" y="576" width="22" height="140" fill="#8d6a42"/>
+  <rect x="720" y="576" width="22" height="140" fill="#8d6a42"/>
+
+  <!-- 显示器 + 键盘 -->
+  <rect x="420" y="380" width="190" height="120" rx="12" fill="#3a3833"/>
+  <rect x="432" y="392" width="166" height="96" rx="6" fill="#b7c8da"/>
+  <rect x="496" y="500" width="38" height="10" fill="#3a3833"/>
+  <rect x="480" y="510" width="70" height="10" rx="5" fill="#3a3833"/>
+  <rect x="380" y="524" width="270" height="18" rx="8" fill="#efe9dd"/>
+
+  <!-- 台灯 + 杯子 -->
+  <rect x="640" y="470" width="10" height="76" fill="#4c443a"/>
+  <path d="M606 470h78l-16-56h-46z" fill="#c9a227"/>
+  <circle cx="645" cy="474" r="13" fill="#f9eeda"/>
+  <rect x="240" y="510" width="34" height="36" rx="6" fill="#f7f1e7"/>
+
+  <!-- 座椅 -->
+  <path d="M420 640a66 66 0 0 1 66-64h30a66 66 0 0 1 66 64z" fill="#3a3833"/>
+  <rect x="470" y="640" width="14" height="48" fill="#3a3833"/>
+  <rect x="436" y="688" width="82" height="12" rx="6" fill="#3a3833"/>
+
+  <!-- 景深三件套（M5 精修）：台灯暖光 + 四周暗角。
+       待替换素材：products/photo-fallback-room-3（1080×810 实拍，产品图兜底-独立办公室）。
+       构图要求：单人间 + 书桌 + 台灯 + 挂画；比公共区更暖更静；文字安全区在左上 1/3。 -->
+  <defs>
+    <radialGradient id="room3-light" cx="0.6" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity="0.5"/>
+      <stop offset="0.65" stop-color="#ffe9b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="room3-vig" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0.6" stop-color="#12251f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#12251f" stop-opacity="0.24"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="810" fill="url(#room3-light)"/>
+  <rect width="1080" height="810" fill="url(#room3-vig)"/>
+</svg>

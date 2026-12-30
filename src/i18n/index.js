@@ -2,15 +2,17 @@ import { createI18n } from 'vue-i18n'
 import en from './modules/en'
 import bn from './modules/bn'
 import fr from './modules/fr'
+import vi from './modules/vi'
 import { SUPPORTED_LOCALES } from './locales'
 import { resolveSkinLocale } from '@/theme/locale'
 
 /**
- * This build ships en + bn + fr: abinbev/philipsbd use bn, rolex uses en,
- * starbucksci uses fr, and en remains the fallback / developer language. Brand
- * names are injected from the skin config. Adding a language: create
- * modules/{locale}/index.js, wrap it with withEnFallback, add it to messages
- * and to SUPPORTED_LOCALES in locales.js — component code does not change.
+ * This build ships en + bn + fr + vi: abinbev/philipsbd use bn, rolex uses en,
+ * starbucksci / dove / rolexsn use fr, dovevn uses vi, and en remains the
+ * fallback / developer language. Brand names are injected from the skin config.
+ * Adding a language: create modules/{locale}/index.js, wrap it with
+ * withEnFallback, add it to messages and to SUPPORTED_LOCALES in locales.js —
+ * component code does not change.
  */
 export { SUPPORTED_LOCALES }
 
@@ -30,6 +32,7 @@ const messages = {
   en,
   bn: withEnFallback(bn),
   fr: withEnFallback(fr),
+  vi: withEnFallback(vi),
 }
 
 const skinLocale = resolveSkinLocale()
